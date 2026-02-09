@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skynet Ideas & Tools Vault</title>
+<style>
+:root{--bg:#0f0f1a;--bg2:#151528;--bg3:#1a1a2e;--bg4:#222240;--card:#1e1e36;--border:#2a2a45;--text:#e0e0f0;--text2:#a0a0c0;--muted:#606080;--accent:#6366f1;--accent2:#818cf8;--danger:#ef4444;--warn:#f59e0b;--success:#10b981;--info:#3b82f6;--radius:10px;--shadow:0 4px 20px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:100}
+.back{color:var(--accent);text-decoration:none;font-size:.85em;padding:4px 10px;border-radius:8px;border:1px solid var(--border);transition:.2s}
+.back:hover{background:var(--accent);color:#fff}
+.logo{font-weight:700;font-size:1.15em;display:flex;align-items:center;gap:6px}
+.logo span{color:var(--accent)}
+.stats{display:flex;gap:8px;margin-left:8px}
+.stat{font-size:.78em;padding:4px 10px;border-radius:14px;background:var(--bg3);display:flex;align-items:center;gap:4px}
+.stat .n{font-weight:700;color:var(--accent)}
+.search{flex:1;max-width:280px;margin-left:auto}
+.search input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:7px 14px;border-radius:16px;font-size:.85em;outline:none}
+.search input:focus{border-color:var(--accent)}
+.topbtn{background:var(--accent);border:none;color:#fff;padding:7px 16px;border-radius:16px;cursor:pointer;font-weight:600;font-size:.85em;transition:.2s}
+.topbtn:hover{background:var(--accent2);transform:translateY(-1px)}
+.ibtn{background:none;border:1px solid var(--border);color:var(--text2);width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85em;transition:.2s}
+.ibtn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.filters{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.filter-group{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.filter-group label{font-size:.75em;color:var(--muted);margin-right:4px}
+.pill{padding:5px 12px;border-radius:14px;font-size:.78em;cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--text2);transition:.2s;white-space:nowrap}
+.pill:hover{border-color:var(--accent);color:var(--text)}
+.pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;padding:20px;max-width:1400px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;transition:.2s;display:flex;flex-direction:column;gap:8px;position:relative}
+.card:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.cat-badge{font-size:.72em;padding:3px 8px;border-radius:10px;font-weight:600}
+.cat-tool{background:rgba(99,102,241,.15);color:var(--accent2)}
+.cat-idea{background:rgba(245,158,11,.15);color:var(--warn)}
+.cat-learning{background:rgba(16,185,129,.15);color:var(--success)}
+.cat-action{background:rgba(239,68,68,.15);color:var(--danger)}
+.status-badge{font-size:.68em;padding:2px 8px;border-radius:10px}
+.st-noted{background:rgba(96,96,128,.2);color:var(--muted)}
+.st-todo{background:rgba(245,158,11,.15);color:var(--warn)}
+.st-done{background:rgba(16,185,129,.15);color:var(--success)}
+.st-deployed{background:rgba(99,102,241,.15);color:var(--accent2)}
+.card-title{font-weight:700;font-size:.95em;line-height:1.3}
+.card-desc{font-size:.82em;color:var(--text2);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-source{font-size:.72em}
+.card-source a{color:var(--info);text-decoration:none}
+.card-source a:hover{text-decoration:underline}
+.card-tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{padding:2px 8px;border-radius:10px;font-size:.68em;background:rgba(139,92,246,.12);color:#a78bfa}
+.card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px solid var(--border)}
+.card-date{font-size:.7em;color:var(--muted)}
+.card-actions{display:flex;gap:4px}
+.card-actions button{background:none;border:1px solid var(--border);color:var(--text2);padding:4px 8px;border-radius:6px;cursor:pointer;font-size:.72em;transition:.2s}
+.card-actions button:hover{border-color:var(--accent);color:var(--accent)}
+.card-actions .deploy-btn{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.card-actions .deploy-btn:hover{background:var(--accent2)}
+.card-actions .del-btn:hover{border-color:var(--danger);color:var(--danger)}
+
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-state .big{font-size:3em;margin-bottom:12px}
+
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);z-index:1000;display:none;align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);width:520px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow)}
+.mhead{padding:16px 20px 12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.mhead h2{font-size:1.1em}
+.mclose{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.3em}
+.mbody{padding:16px 20px}
+.frow{margin-bottom:14px}
+.frow label{display:block;font-size:.8em;font-weight:600;margin-bottom:5px;color:var(--text2)}
+.frow input,.frow textarea,.frow select{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:.85em;outline:none;font-family:inherit}
+.frow textarea{resize:vertical;min-height:80px}
+.frow input:focus,.frow textarea:focus,.frow select:focus{border-color:var(--accent)}
+.frow-inline{display:flex;gap:10px}
+.frow-inline .frow{flex:1}
+.mfoot{padding:12px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+.mfoot button{padding:8px 18px;border-radius:8px;border:none;cursor:pointer;font-weight:600;font-size:.85em;transition:.2s}
+.btn-save{background:var(--accent);color:#fff}.btn-save:hover{background:var(--accent2)}
+.btn-cancel{background:var(--bg);color:var(--text2);border:1px solid var(--border)}
+.btn-del{background:rgba(239,68,68,.12);color:var(--danger)}.btn-del:hover{background:var(--danger);color:#fff}
+
+.toast{position:fixed;bottom:20px;right:20px;background:var(--bg2);border:1px solid var(--success);padding:12px 18px;border-radius:10px;font-size:.85em;z-index:2000;box-shadow:var(--shadow);animation:slideUp .3s ease}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+@media(max-width:768px){
+.topbar{padding:8px 12px;gap:8px}.logo{font-size:1em}.stats{display:none}.search{max-width:100%;order:10;flex-basis:100%}
+.grid{grid-template-columns:1fr;padding:12px}
+.filters{padding:8px 12px;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="skynet-taskboard.html" class="back">← Taskboard</a>
+  <div class="logo">💡 <span>Ideas</span> & Tools Vault</div>
+  <div class="stats">
+    <div class="stat">📦 <span class="n" id="sAll">0</span> Toplam</div>
+    <div class="stat">🔧 <span class="n" id="sTools">0</span></div>
+    <div class="stat">💡 <span class="n" id="sIdeas">0</span></div>
+    <div class="stat">📚 <span class="n" id="sLearn">0</span></div>
+    <div class="stat">🎯 <span class="n" id="sAct">0</span></div>
+  </div>
+  <div class="search"><input id="searchBox" placeholder="🔍 Ara..." oninput="render()"></div>
+  <button class="ibtn" onclick="exportData()" title="Export">📥</button>
+  <button class="ibtn" onclick="document.getElementById('impFile').click()" title="Import">📤</button>
+  <input type="file" id="impFile" accept=".json" style="display:none" onchange="importData(event)">
+  <button class="topbtn" onclick="openModal()">➕ Yeni Fikir</button>
+</div>
+
+<div class="filters">
+  <div class="filter-group">
+    <label>Kategori:</label>
+    <span class="pill active" data-cat="all" onclick="setCat(this)">Tümü</span>
+    <span class="pill" data-cat="tool" onclick="setCat(this)">🔧 Tools</span>
+    <span class="pill" data-cat="idea" onclick="setCat(this)">💡 Ideas</span>
+    <span class="pill" data-cat="learning" onclick="setCat(this)">📚 Learnings</span>
+    <span class="pill" data-cat="action" onclick="setCat(this)">🎯 Actions</span>
+  </div>
+  <div class="filter-group">
+    <label>Durum:</label>
+    <span class="pill active" data-st="all" onclick="setSt(this)">Tümü</span>
+    <span class="pill" data-st="noted" onclick="setSt(this)">💭 Noted</span>
+    <span class="pill" data-st="todo" onclick="setSt(this)">⏳ Todo</span>
+    <span class="pill" data-st="done" onclick="setSt(this)">✅ Done</span>
+    <span class="pill" data-st="deployed" onclick="setSt(this)">🚀 Deployed</span>
+  </div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<!-- Modal -->
+<div class="modal-bg" id="modal" onclick="if(event.target===this)closeModal()">
+<div class="modal">
+  <div class="mhead"><h2 id="mTitle">Yeni Fikir</h2><button class="mclose" onclick="closeModal()">&times;</button></div>
+  <div class="mbody">
+    <div class="frow"><label>Başlık *</label><input id="fTitle" maxlength="120" placeholder="Araç veya fikir adı"></div>
+    <div class="frow"><label>Açıklama</label><textarea id="fDesc" placeholder="Detaylı açıklama..."></textarea></div>
+    <div class="frow-inline">
+      <div class="frow"><label>Kategori</label>
+        <select id="fCat"><option value="tool">🔧 Tool</option><option value="idea">💡 Idea</option><option value="learning">📚 Learning</option><option value="action">🎯 Action</option></select>
+      </div>
+      <div class="frow"><label>Durum</label>
+        <select id="fStatus"><option value="noted">💭 Noted</option><option value="todo">⏳ Todo</option><option value="done">✅ Done</option><option value="deployed">🚀 Deployed</option></select>
+      </div>
+    </div>
+    <div class="frow"><label>Kaynak URL</label><input id="fSource" placeholder="https://..." type="url"></div>
+    <div class="frow"><label>Etiketler</label><input id="fTags" placeholder="ai, video, tool (virgülle ayır)"></div>
+  </div>
+  <div class="mfoot">
+    <button class="btn-del" id="mDel" style="display:none" onclick="delItem()">🗑️ Sil</button>
+    <div style="flex:1"></div>
+    <button class="btn-cancel" onclick="closeModal()">İptal</button>
+    <button class="btn-save" onclick="saveItem()">💾 Kaydet</button>
+  </div>
+</div>
+</div>
+
+<script>
+const STORAGE_KEY='skynet-ideas';
+const CAT_LABELS={tool:'🔧 Tool',idea:'💡 Idea',learning:'📚 Learning',action:'🎯 Action'};
+const ST_LABELS={noted:'💭 Noted',todo:'⏳ Todo',done:'✅ Done',deployed:'🚀 Deployed'};
+const DEFAULT_DATA=[
+  {id:1,title:"VidCloner - AI Video Klonlama",desc:"TikTok video linki + avatar seçimi → klonlanmış video. Vidcloner.com sitesinden kullanılıyor.",cat:"tool",source:"https://www.instagram.com/reel/DUdetu0DfNq/",tags:"ai,video,clone,tiktok",status:"noted",date:"2026-02-09"},
+  {id:2,title:"Plotbot - TikTok Trend AI",desc:"TikTok trendlerini Wall Street'ten önce buluyor. Viral ürün tespiti + AI content üretimi + TikTok Shop ölçeklendirme.",cat:"tool",source:"https://www.instagram.com/reel/DUgoJmPgfde/",tags:"ai,tiktok,trend,ecommerce",status:"noted",date:"2026-02-09"},
+  {id:3,title:"Kimi K2.5 Agent Swarm",desc:"100 AI ajanını aynı anda paralel çalıştırma. X/Twitter'da viral olma stratejisi.",cat:"learning",source:"https://www.instagram.com/reel/DUEvFm2EnX5/",tags:"ai,agents,swarm,kimi",status:"done",date:"2026-02-09"},
+  {id:4,title:"Private AI - Yerel Sansürsüz Model",desc:"İnternetsiz, sansürsüz AI modeli kendi bilgisayarında çalıştırma.",cat:"learning",source:"https://www.instagram.com/reel/DUBvQPOAYfG/",tags:"ai,local,privacy",status:"noted",date:"2026-02-09"}
+];
+
+let items=[];let editId=null;let filterCat='all';let filterSt='all';
+
+function load(){const d=localStorage.getItem(STORAGE_KEY);if(d){try{items=JSON.parse(d)}catch(e){items=[...DEFAULT_DATA]}}else{items=[...DEFAULT_DATA];save()}}
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(items))}
+function nextId(){return items.length?Math.max(...items.map(i=>i.id))+1:1}
+
+function setCat(el){document.querySelectorAll('[data-cat]').forEach(e=>e.classList.remove('active'));el.classList.add('active');filterCat=el.dataset.cat;render()}
+function setSt(el){document.querySelectorAll('[data-st]').forEach(e=>e.classList.remove('active'));el.classList.add('active');filterSt=el.dataset.st;render()}
+
+function render(){
+  const q=document.getElementById('searchBox').value.toLowerCase();
+  let filtered=items.filter(i=>{
+    if(filterCat!=='all'&&i.cat!==filterCat)return false;
+    if(filterSt!=='all'&&i.status!==filterSt)return false;
+    if(q&&!i.title.toLowerCase().includes(q)&&!i.desc.toLowerCase().includes(q)&&!(i.tags||'').toLowerCase().includes(q))return false;
+    return true;
+  });
+  // Stats
+  document.getElementById('sAll').textContent=items.length;
+  document.getElementById('sTools').textContent=items.filter(i=>i.cat==='tool').length;
+  document.getElementById('sIdeas').textContent=items.filter(i=>i.cat==='idea').length;
+  document.getElementById('sLearn').textContent=items.filter(i=>i.cat==='learning').length;
+  document.getElementById('sAct').textContent=items.filter(i=>i.cat==='action').length;
+
+  const grid=document.getElementById('grid');
+  if(!filtered.length){grid.innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="big">📭</div>Henüz kayıt yok veya filtre sonuç döndürmedi</div>';return;}
+  grid.innerHTML=filtered.map(i=>{
+    const tags=(i.tags||'').split(',').filter(t=>t.trim()).map(t=>`<span class="tag">${t.trim()}</span>`).join('');
+    const src=i.source?`<div class="card-source">🔗 <a href="${i.source}" target="_blank">${new URL(i.source).hostname}</a></div>`:'';
+    return`<div class="card">
+      <div class="card-top"><span class="cat-badge cat-${i.cat}">${CAT_LABELS[i.cat]||i.cat}</span><span class="status-badge st-${i.status}">${ST_LABELS[i.status]||i.status}</span></div>
+      <div class="card-title">${esc(i.title)}</div>
+      <div class="card-desc">${esc(i.desc)}</div>
+      ${src}
+      <div class="card-tags">${tags}</div>
+      <div class="card-footer">
+        <span class="card-date">📅 ${i.date}</span>
+        <div class="card-actions">
+          <button class="deploy-btn" onclick="deploy(${i.id})">🚀 Deploy</button>
+          <button onclick="openEdit(${i.id})">✏️</button>
+          <button class="del-btn" onclick="delDirect(${i.id})">🗑️</button>
+        </div>
+      </div>
+    </div>`}).join('');
+}
+
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+function deploy(id){
+  const i=items.find(x=>x.id===id);if(!i)return;
+  const txt=`${i.title}\n${i.desc}\n${i.source||''}`;
+  navigator.clipboard.writeText(txt).then(()=>showToast('📋 Panoya kopyalandı!')).catch(()=>showToast('❌ Kopyalama başarısız'));
+}
+
+function openModal(){editId=null;document.getElementById('mTitle').textContent='Yeni Fikir';document.getElementById('mDel').style.display='none';
+  ['fTitle','fDesc','fSource','fTags'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('fCat').value='tool';document.getElementById('fStatus').value='noted';
+  document.getElementById('modal').classList.add('show')}
+
+function openEdit(id){
+  const i=items.find(x=>x.id===id);if(!i)return;editId=id;
+  document.getElementById('mTitle').textContent='Düzenle';document.getElementById('mDel').style.display='';
+  document.getElementById('fTitle').value=i.title;document.getElementById('fDesc').value=i.desc;
+  document.getElementById('fCat').value=i.cat;document.getElementById('fStatus').value=i.status;
+  document.getElementById('fSource').value=i.source||'';document.getElementById('fTags').value=i.tags||'';
+  document.getElementById('modal').classList.add('show')}
+
+function closeModal(){document.getElementById('modal').classList.remove('show');editId=null}
+
+function saveItem(){
+  const title=document.getElementById('fTitle').value.trim();if(!title){showToast('❌ Başlık gerekli');return}
+  const obj={title,desc:document.getElementById('fDesc').value.trim(),cat:document.getElementById('fCat').value,
+    status:document.getElementById('fStatus').value,source:document.getElementById('fSource').value.trim(),
+    tags:document.getElementById('fTags').value.trim(),date:new Date().toISOString().split('T')[0]};
+  if(editId){const idx=items.findIndex(x=>x.id===editId);if(idx>=0){items[idx]={...items[idx],...obj}}}
+  else{obj.id=nextId();items.unshift(obj)}
+  save();render();closeModal();showToast(editId?'✅ Güncellendi':'✅ Eklendi');
+}
+
+function delItem(){if(!editId)return;if(!confirm('Silmek istediğine emin misin?'))return;items=items.filter(x=>x.id!==editId);save();render();closeModal();showToast('🗑️ Silindi')}
+function delDirect(id){if(!confirm('Silmek istediğine emin misin?'))return;items=items.filter(x=>x.id!==id);save();render();showToast('🗑️ Silindi')}
+
+function exportData(){const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='skynet-ideas-'+new Date().toISOString().split('T')[0]+'.json';a.click();showToast('📥 Export tamamlandı')}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(Array.isArray(d)){items=d;save();render();showToast('📤 Import tamamlandı - '+d.length+' kayıt')}}catch(err){showToast('❌ Geçersiz JSON')}};r.readAsText(f);e.target.value=''}
+
+function showToast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2500)}
+
+// Keyboard shortcuts
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeModal();
+  if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('searchBox').focus()}
+  if((e.ctrlKey||e.metaKey)&&e.key==='n'){e.preventDefault();openModal()}
+});
+
+load();render();
+</script>
+</body>
+</html>

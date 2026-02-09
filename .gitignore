@@ -1,0 +1,5 @@
+.trash/
+memory/
+*.log
+node_modules/
+.openclaw/

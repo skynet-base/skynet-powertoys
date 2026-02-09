@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skynet Trading Dashboard</title>
+<style>
+:root{--bg:#0f0f1a;--bg2:#151528;--bg3:#1a1a2e;--bg4:#222240;--card:#1e1e36;--border:#2a2a45;--text:#e0e0f0;--text2:#a0a0c0;--muted:#606080;--accent:#6366f1;--accent2:#818cf8;--danger:#ef4444;--warn:#f59e0b;--success:#10b981;--info:#3b82f6;--radius:10px;--shadow:0 4px 20px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+a{color:var(--accent);text-decoration:none}
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:100}
+.nav-link{font-size:.82em;padding:5px 12px;border-radius:8px;border:1px solid var(--border);color:var(--text2);transition:.2s}
+.nav-link:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.logo{font-weight:700;font-size:1.15em;display:flex;align-items:center;gap:6px}.logo span{color:var(--accent)}
+.portfolio-val{margin-left:auto;text-align:right}
+.portfolio-val .big{font-size:1.3em;font-weight:700}
+.portfolio-val .pnl{font-size:.85em}
+.pnl-up{color:var(--success)}.pnl-down{color:var(--danger)}
+.container{max-width:1400px;margin:0 auto;padding:16px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center}
+.scard .label{font-size:.78em;color:var(--muted);margin-bottom:4px}
+.scard .value{font-size:1.4em;font-weight:700}
+.scard .sub{font-size:.78em;margin-top:2px}
+.section{margin-bottom:20px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.section-head h2{font-size:1em;display:flex;align-items:center;gap:6px}
+.section-head .badge{font-size:.72em;padding:2px 8px;border-radius:10px;background:var(--accent);color:#fff}
+.market-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.mcoin{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px;cursor:pointer;transition:.2s;text-align:center}
+.mcoin:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.mcoin .name{font-weight:700;font-size:.9em;margin-bottom:4px}
+.mcoin .price{font-size:1.1em;font-weight:600}
+.mcoin .change{font-size:.82em;font-weight:600;margin-top:2px}
+.mcoin .bar{height:4px;background:var(--bg);border-radius:2px;margin-top:6px;overflow:hidden;display:flex}
+.mcoin .bar .buy{background:var(--success);height:100%}
+.mcoin .bar .sell{background:var(--danger);height:100%}
+table{width:100%;border-collapse:collapse;font-size:.85em}
+th{text-align:left;padding:8px 10px;background:var(--bg3);color:var(--muted);font-size:.78em;text-transform:uppercase}
+td{padding:8px 10px;border-bottom:1px solid var(--border)}
+tr:hover{background:var(--bg4)}
+.dir-long{color:var(--success);font-weight:700}.dir-short{color:var(--danger);font-weight:700}
+.signals{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.signal{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;position:relative}
+.signal:hover{border-color:var(--accent)}
+.signal .stop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.signal .coin{font-weight:700;font-size:1.1em}
+.signal .direction{font-weight:700;padding:3px 10px;border-radius:8px;font-size:.82em}
+.signal .direction.long{background:rgba(16,185,129,.15);color:var(--success)}
+.signal .direction.short{background:rgba(239,68,68,.15);color:var(--danger)}
+.risk-badge{font-size:.7em;padding:2px 8px;border-radius:10px;font-weight:600}
+.risk-low{background:rgba(16,185,129,.15);color:var(--success)}
+.risk-med{background:rgba(245,158,11,.15);color:var(--warn)}
+.risk-high{background:rgba(239,68,68,.15);color:var(--danger)}
+.signal .details{font-size:.82em;color:var(--text2);margin:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.signal .details .dt{color:var(--muted)}
+.signal .reason{font-size:.78em;color:var(--text2);background:var(--bg);padding:8px;border-radius:6px;margin:8px 0}
+.signal .actions{display:flex;gap:6px}
+.signal .actions button{flex:1;padding:8px;border:none;border-radius:8px;cursor:pointer;font-weight:600;font-size:.82em;transition:.2s}
+.btn-approve{background:var(--success);color:#fff}.btn-approve:hover{opacity:.8}
+.btn-reject{background:var(--danger);color:#fff}.btn-reject:hover{opacity:.8}
+.btn-research{background:var(--info);color:#fff}.btn-research:hover{opacity:.8}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.ctrl-btn{padding:8px 16px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text2);cursor:pointer;font-size:.82em;transition:.2s;display:flex;align-items:center;gap:6px}
+.ctrl-btn:hover{border-color:var(--accent);color:var(--text)}
+.ctrl-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ctrl-btn.danger{border-color:var(--danger);color:var(--danger)}
+.ctrl-btn.danger.active{background:var(--danger);color:#fff}
+.toggle{position:relative;width:44px;height:24px;background:var(--border);border-radius:12px;cursor:pointer;transition:.3s}
+.toggle.on{background:var(--success)}
+.toggle::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.3s}
+.toggle.on::after{left:22px}
+.status-win{color:var(--success);font-weight:600}.status-loss{color:var(--danger);font-weight:600}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--success);display:inline-block;animation:pulse 1.5s infinite}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);z-index:1000;display:none;align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);width:520px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow)}
+.mhead{padding:16px 20px 12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.mhead h2{font-size:1.05em}
+.mclose{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.3em}
+.mbody{padding:16px 20px}
+.frow{margin-bottom:12px}
+.frow label{display:block;font-size:.8em;font-weight:600;margin-bottom:4px;color:var(--text2)}
+.frow textarea,.frow input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:.85em;outline:none;font-family:inherit}
+.frow textarea{min-height:80px;resize:vertical}
+.mfoot{padding:12px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+.mfoot button{padding:8px 18px;border-radius:8px;border:none;cursor:pointer;font-weight:600;font-size:.85em}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--bg2);border:1px solid var(--success);padding:12px 18px;border-radius:10px;font-size:.85em;z-index:2000;box-shadow:var(--shadow);animation:slideUp .3s ease}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(max-width:768px){.topbar{padding:8px 12px}.summary{grid-template-columns:1fr 1fr}.market-grid{grid-template-columns:repeat(2,1fr)}.signals{grid-template-columns:1fr}.portfolio-val{display:none}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="skynet-taskboard.html" class="nav-link">← Taskboard</a>
+  <a href="skynet-ideas.html" class="nav-link">💡 Ideas</a>
+  <div class="logo">📊 <span>Skynet</span> Trading</div>
+  <div class="portfolio-val">
+    <div class="big" id="totalVal">$17.13</div>
+    <div class="pnl pnl-up" id="totalPnl">+$1.99 (+13.2%)</div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Controls -->
+  <div class="controls">
+    <div class="ctrl-btn active" onclick="toggleAuto(this)">🤖 Auto Mode <div class="toggle on" id="autoToggle"></div></div>
+    <div class="ctrl-btn" onclick="togglePause(this)">⏸️ Pause Trading</div>
+    <div class="ctrl-btn" onclick="showToast('📊 Rapor hazırlanıyor...')">📊 Günlük Rapor</div>
+    <div class="ctrl-btn active" id="riskBtn" onclick="cycleRisk()">⚖️ <span id="riskLabel">Moderate</span></div>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:6px;font-size:.82em;color:var(--muted)"><span class="live-dot"></span> Canlı</div>
+  </div>
+
+  <!-- Summary -->
+  <div class="summary">
+    <div class="scard"><div class="label">💰 Toplam Bakiye</div><div class="value" id="sBal">$15.09</div><div class="sub" style="color:var(--muted)">Futures USDT</div></div>
+    <div class="scard"><div class="label">📈 Bugünkü P&L</div><div class="value pnl-up" id="sPnl">+$1.99</div><div class="sub pnl-up">+13.2%</div></div>
+    <div class="scard"><div class="label">📊 Açık Pozisyon</div><div class="value" id="sPos">1</div><div class="sub" style="color:var(--muted)">ETH LONG</div></div>
+    <div class="scard"><div class="label">🎯 Win Rate</div><div class="value" style="color:var(--success)" id="sWin">66%</div><div class="sub" style="color:var(--muted)">2W / 1L</div></div>
+  </div>
+
+  <!-- Market -->
+  <div class="section">
+    <div class="section-head"><h2>📈 Piyasa</h2></div>
+    <div class="market-grid" id="marketGrid"></div>
+  </div>
+
+  <!-- Pending Signals -->
+  <div class="section">
+    <div class="section-head"><h2>🎯 Bekleyen Sinyaller <span class="live-dot"></span></h2><span class="badge" id="sigCount">2</span></div>
+    <div class="signals" id="signalList"></div>
+  </div>
+
+  <!-- Active Positions -->
+  <div class="section">
+    <div class="section-head"><h2>📊 Açık Pozisyonlar</h2></div>
+    <table><thead><tr><th>Coin</th><th>Yön</th><th>Giriş</th><th>Şimdi</th><th>Miktar</th><th>P&L ($)</th><th>P&L (%)</th><th>Süre</th><th>İşlem</th></tr></thead>
+    <tbody id="posTable"></tbody></table>
+  </div>
+
+  <!-- Trade History -->
+  <div class="section">
+    <div class="section-head"><h2>📜 Trade Geçmişi</h2></div>
+    <table><thead><tr><th>Tarih</th><th>Coin</th><th>Yön</th><th>Giriş</th><th>Çıkış</th><th>P&L</th><th>Süre</th><th>Durum</th></tr></thead>
+    <tbody id="histTable"></tbody></table>
+  </div>
+</div>
+
+<!-- Research Modal -->
+<div class="modal-bg" id="researchModal" onclick="if(event.target===this)closeResearch()">
+<div class="modal">
+  <div class="mhead"><h2>🔍 Araştırma</h2><button class="mclose" onclick="closeResearch()">&times;</button></div>
+  <div class="mbody">
+    <div id="researchDetails"></div>
+    <div class="frow"><label>Notlar / Tuyo</label><textarea id="researchNotes" placeholder="Bu trade hakkında notlarını yaz..."></textarea></div>
+    <div class="frow"><label>Kaynak URL</label><input id="researchUrl" placeholder="https://..."></div>
+  </div>
+  <div class="mfoot">
+    <button style="background:var(--bg);color:var(--text2);border:1px solid var(--border)" onclick="closeResearch()">İptal</button>
+    <button style="background:var(--info);color:#fff" onclick="sendResearch()">📤 Skynet'e Gönder</button>
+  </div>
+</div>
+</div>
+
+<script>
+const STORAGE='skynet-trading';
+const RISKS=['Conservative','Moderate','Aggressive'];
+let riskIdx=1;
+let settings={autoMode:true,paused:false,risk:'Moderate'};
+
+// Sample data
+let market=[
+  {s:'BTC',p:69428,chg:-2.46,buy:45},{s:'ETH',p:2055,chg:-2.77,buy:48},
+  {s:'SOL',p:85.28,chg:-2.78,buy:42},{s:'BNB',p:629,chg:-2.42,buy:47},
+  {s:'XRP',p:1.45,chg:0.19,buy:55},{s:'DOGE',p:0.095,chg:-2.87,buy:38},
+  {s:'ADA',p:0.267,chg:-2.20,buy:44},{s:'AVAX',p:8.96,chg:-2.50,buy:41}
+];
+
+let positions=[
+  {coin:'ETH',dir:'LONG',entry:2027.10,current:2054.37,size:0.073,leverage:10,time:'2h 15m'}
+];
+
+let signals=[
+  {id:1,coin:'SOL',dir:'LONG',entry:84.50,tp:89.00,sl:82.50,risk:'med',reason:'RSI 38 ile oversold bölgesine yakın. 4H grafikte destek seviyesi $84. Fear index extreme fear = contrarian alım fırsatı.'},
+  {id:2,coin:'BTC',dir:'SHORT',entry:69800,tp:67500,sl:70500,risk:'high',reason:'4H trend aşağı. SMA5 altında. Piyasa genel bearish. Ama BTC short riskli - ani pump gelebilir.'}
+];
+
+let history=[
+  {date:'2026-02-09',coin:'ETH',dir:'LONG',entry:2010,exit:2027,pnl:'+$1.24',dur:'45m',win:true},
+  {date:'2026-02-08',coin:'BTC',dir:'LONG',entry:71200,exit:71800,pnl:'+$0.85',dur:'2h',win:true},
+  {date:'2026-02-08',coin:'SOL',dir:'SHORT',entry:88,exit:89.5,pnl:'-$0.67',dur:'1h 20m',win:false}
+];
+
+let researchSignalId=null;
+
+function render(){
+  // Market
+  document.getElementById('marketGrid').innerHTML=market.map(m=>{
+    const color=m.chg>=0?'var(--success)':'var(--danger)';
+    return`<div class="mcoin" onclick="showToast('${m.s} seçildi')">
+      <div class="name">${m.s}</div>
+      <div class="price">$${m.p.toLocaleString()}</div>
+      <div class="change" style="color:${color}">${m.chg>0?'+':''}${m.chg.toFixed(2)}%</div>
+      <div class="bar"><div class="buy" style="width:${m.buy}%"></div><div class="sell" style="width:${100-m.buy}%"></div></div>
+    </div>`}).join('');
+
+  // Signals
+  document.getElementById('signalList').innerHTML=signals.map(s=>{
+    const dirClass=s.dir==='LONG'?'long':'short';
+    const riskClass='risk-'+s.risk;
+    const riskLabel=s.risk==='low'?'Düşük':s.risk==='med'?'Orta':'Yüksek';
+    return`<div class="signal">
+      <div class="stop"><span class="coin">${s.coin}/USDT</span><span class="direction ${dirClass}">${s.dir}</span><span class="risk-badge ${riskClass}">${riskLabel} Risk</span></div>
+      <div class="details">
+        <div><span class="dt">Giriş:</span> $${s.entry.toLocaleString()}</div>
+        <div><span class="dt">TP:</span> $${s.tp.toLocaleString()}</div>
+        <div><span class="dt">SL:</span> $${s.sl.toLocaleString()}</div>
+        <div><span class="dt">R/R:</span> ${((s.tp-s.entry)/(s.entry-s.sl)*(s.dir==='LONG'?1:-1)).toFixed(1)}x</div>
+      </div>
+      <div class="reason">💭 ${s.reason}</div>
+      <div class="actions">
+        <button class="btn-approve" onclick="approveSignal(${s.id})">✅ Onayla</button>
+        <button class="btn-reject" onclick="rejectSignal(${s.id})">❌ Reddet</button>
+        <button class="btn-research" onclick="openResearch(${s.id})">🔍 Araştır</button>
+      </div>
+    </div>`}).join('');
+  document.getElementById('sigCount').textContent=signals.length;
+
+  // Positions
+  document.getElementById('posTable').innerHTML=positions.map(p=>{
+    const pnl=((p.current-p.entry)*p.size*(p.dir==='LONG'?1:-1)).toFixed(2);
+    const pnlPct=((p.current-p.entry)/p.entry*100*(p.dir==='LONG'?1:-1)).toFixed(2);
+    const color=pnl>=0?'pnl-up':'pnl-down';
+    return`<tr>
+      <td><strong>${p.coin}</strong></td>
+      <td class="${p.dir==='LONG'?'dir-long':'dir-short'}">${p.dir} ${p.leverage}x</td>
+      <td>$${p.entry.toFixed(2)}</td><td>$${p.current.toFixed(2)}</td>
+      <td>${p.size}</td><td class="${color}">$${pnl}</td><td class="${color}">${pnlPct}%</td>
+      <td>${p.time}</td>
+      <td><button onclick="showToast('Pozisyon kapatılıyor...')" style="background:var(--danger);color:#fff;border:none;padding:4px 8px;border-radius:6px;cursor:pointer;font-size:.78em">Kapat</button></td>
+    </tr>`}).join('');
+
+  // History
+  document.getElementById('histTable').innerHTML=history.map(h=>`<tr>
+    <td>${h.date}</td><td><strong>${h.coin}</strong></td>
+    <td class="${h.dir==='LONG'?'dir-long':'dir-short'}">${h.dir}</td>
+    <td>$${h.entry}</td><td>$${h.exit}</td><td class="${h.win?'pnl-up':'pnl-down'}">${h.pnl}</td>
+    <td>${h.dur}</td><td class="${h.win?'status-win':'status-loss'}">${h.win?'✅ Win':'❌ Loss'}</td>
+  </tr>`).join('');
+}
+
+function approveSignal(id){signals=signals.filter(s=>s.id!==id);render();showToast('✅ Sinyal onaylandı! Trade açılıyor...')}
+function rejectSignal(id){signals=signals.filter(s=>s.id!==id);render();showToast('❌ Sinyal reddedildi')}
+function openResearch(id){researchSignalId=id;const s=signals.find(x=>x.id===id);
+  document.getElementById('researchDetails').innerHTML=`<div style="background:var(--bg);padding:12px;border-radius:8px;margin-bottom:12px;font-size:.85em"><strong>${s.coin} ${s.dir}</strong> | Giriş: $${s.entry} | TP: $${s.tp} | SL: $${s.sl}<br><br>${s.reason}</div>`;
+  document.getElementById('researchModal').classList.add('show')}
+function closeResearch(){document.getElementById('researchModal').classList.remove('show')}
+function sendResearch(){const notes=document.getElementById('researchNotes').value;const url=document.getElementById('researchUrl').value;
+  showToast('📤 Araştırma Skynet\'e gönderildi!');closeResearch();document.getElementById('researchNotes').value='';document.getElementById('researchUrl').value=''}
+
+function toggleAuto(el){settings.autoMode=!settings.autoMode;el.classList.toggle('active');document.getElementById('autoToggle').classList.toggle('on');
+  showToast(settings.autoMode?'🤖 Auto Mode AÇIK':'⏹️ Auto Mode KAPALI')}
+function togglePause(el){settings.paused=!settings.paused;el.classList.toggle('danger');el.classList.toggle('active');
+  showToast(settings.paused?'⏸️ Trading DURDURULDU':'▶️ Trading DEVAM')}
+function cycleRisk(){riskIdx=(riskIdx+1)%3;settings.risk=RISKS[riskIdx];document.getElementById('riskLabel').textContent=settings.risk;
+  showToast('⚖️ Risk: '+settings.risk)}
+
+function showToast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2500)}
+
+render();
+</script>
+</body>
+</html>
