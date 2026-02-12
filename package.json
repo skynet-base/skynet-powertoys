@@ -1,0 +1,95 @@
+{
+  "name": "ultimate-trading-dashboard",
+  "version": "2.0.0",
+  "description": "Professional Cryptocurrency Trading Platform with AI-powered Analysis and Real-time Dashboard",
+  "main": "enhanced-dashboard-server.js",
+  "scripts": {
+    "start": "node enhanced-dashboard-server.js",
+    "bot": "node professional-trading-bot.js",
+    "dev": "concurrently \"node enhanced-dashboard-server.js\" \"node professional-trading-bot.js\"",
+    "dashboard": "node enhanced-dashboard-server.js",
+    "build": "echo 'Building professional trading platform...' && npm install",
+    "test": "echo 'Running comprehensive tests...' && node test-suite.js",
+    "production": "NODE_ENV=production node enhanced-dashboard-server.js",
+    "install-deps": "npm install ccxt express ws cors",
+    "quick-start": "npm run install-deps && npm start",
+    "demo": "node enhanced-dashboard-server.js --demo"
+  },
+  "dependencies": {
+    "ccxt": "^4.1.99",
+    "express": "^4.18.2",
+    "ws": "^8.14.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "axios": "^1.6.2"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.0.2",
+    "jest": "^29.7.0"
+  },
+  "keywords": [
+    "cryptocurrency",
+    "trading",
+    "bot",
+    "dashboard",
+    "ai",
+    "machine-learning",
+    "technical-analysis",
+    "binance",
+    "websocket",
+    "real-time",
+    "professional",
+    "trading-platform",
+    "risk-management",
+    "portfolio",
+    "rsi",
+    "macd",
+    "bollinger-bands",
+    "paper-trading",
+    "backtesting",
+    "analytics",
+    "performance",
+    "ui-ux"
+  ],
+  "author": {
+    "name": "Skynet AI Trading System",
+    "email": "trading@skynet.ai",
+    "url": "https://github.com/skynet-trading"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/skynet-trading/ultimate-dashboard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/skynet-trading/ultimate-dashboard/issues"
+  },
+  "homepage": "https://github.com/skynet-trading/ultimate-dashboard#readme",
+  "os": [
+    "win32",
+    "darwin",
+    "linux"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/skynet-trading"
+  },
+  "config": {
+    "port": 3000,
+    "wsPort": 8080,
+    "paperTrading": true,
+    "logLevel": "INFO"
+  },
+  "bin": {
+    "trading-dashboard": "./enhanced-dashboard-server.js"
+  }
+}
